@@ -6,6 +6,14 @@ export function istSonntag(suche: string): boolean {
   return new URLSearchParams(suche).get('tag') === 'sonntag';
 }
 
+export function gewaehlteAnsicht(suche: string): string | null {
+  return new URLSearchParams(suche).get('ansicht');
+}
+
+export function gewaehltesGleis(suche: string): string | undefined {
+  return new URLSearchParams(suche).get('gleis') || undefined;
+}
+
 export function restMinuten(zeit: string, erwartet: string): number {
   return betriebsMinuten(erwartet) - betriebsMinuten(zeit);
 }

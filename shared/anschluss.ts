@@ -19,7 +19,7 @@ function erwarteteMinuten({ plan, verspaetung }: { plan: string; verspaetung: nu
   return betriebsMinuten(addiereMinuten(plan, verspaetung));
 }
 
-function aktuellesGleis({ gleis, gleisNeu }: { gleis: string; gleisNeu?: string }): string {
+export function aktuellesGleis({ gleis, gleisNeu }: { gleis: string; gleisNeu?: string }): string {
   return gleisNeu ?? gleis;
 }
 

@@ -75,6 +75,48 @@ describe('GET /api/abfahrten', () => {
   });
 });
 
+describe('GET /api/abfahrten mit gleis', () => {
+  const amGleis = async (gleis: string, zeit = '23:46', anzahl = 10): Promise<TafelZeile[]> => {
+    const antwort = await request(app).get('/api/abfahrten').query({ zeit, anzahl, gleis });
+    expect(antwort.status).toBe(200);
+    return antwort.body;
+  };
+
+  it('zeigt nur Abfahrten dieses Gleises', async () => {
+    expect((await amGleis('5')).map((z) => z.plan)).toEqual(['23:55', '23:58']);
+  });
+
+  it('wählt die Züge des Gleises vor dem Kürzen auf die Anzahl aus', async () => {
+    expect((await amGleis('5', '23:46', 1)).map((z) => z.plan)).toEqual(['23:55']);
+  });
+
+  it('führt einen verlegten Zug am neuen Gleis und nicht mehr am alten', async () => {
+    expect((await amGleis('12')).map((z) => z.plan)).toContain('23:50');
+    expect((await amGleis('10')).map((z) => z.plan)).not.toContain('23:50');
+  });
+
+  it('behält einen über Mitternacht verspäteten Zug auf seinem Gleis', async () => {
+    expect((await amGleis('5', '23:59')).map((z) => z.zug)).toContain('RE 79');
+  });
+
+  it('beachtet zusätzlich den Sonntagsfahrplan', async () => {
+    const antwort = await request(app)
+      .get('/api/abfahrten')
+      .query({ zeit: '05:00', anzahl: 30, gleis: '5', tag: 'sonntag' });
+    expect(antwort.body.length).toBeGreaterThan(0);
+    expect(antwort.body.filter((z: TafelZeile) => z.zug.startsWith('RB '))).toEqual([]);
+  });
+
+  it('liefert für ein Gleis ohne Abfahrten eine leere Liste', async () => {
+    expect(await amGleis('99')).toEqual([]);
+  });
+
+  it('lehnt ein leeres Gleis ab', async () => {
+    const antwort = await request(app).get('/api/abfahrten').query({ zeit: '12:00', gleis: '' });
+    expect(antwort.status).toBe(400);
+  });
+});
+
 describe('GET /api/abfahrten mit tag=sonntag', () => {
   const sonntag = async (zeit: string): Promise<TafelZeile[]> => {
     const antwort = await request(app).get('/api/abfahrten').query({ zeit, anzahl: 30, tag: 'sonntag' });

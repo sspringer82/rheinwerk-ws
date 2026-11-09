@@ -22,17 +22,9 @@ export function Zeile({ zeile, zeit }: { zeile?: TafelZeile; zeit: string }) {
   );
 }
 
-export function App() {
-  const { bahnhof, zeit, zeilen, sonntag, anschlussDaten } = useTafel();
-
+export function Zeilen({ zeilen, zeit }: { zeilen: TafelZeile[]; zeit: string }) {
   return (
-    <main className="tafel">
-      <header className="kopf">
-        <h1>{bahnhof}</h1>
-        <Fallblatt text={zeit} laenge={5} />
-        <p>Abfahrt</p>
-        {sonntag && <p className="sonntag">SONNTAG</p>}
-      </header>
+    <>
       <div className="zeile spalten" role="row">
         <span>Zeit</span>
         <span>Zug</span>
@@ -44,6 +36,22 @@ export function App() {
       {Array.from({ length: ANZEIGE_ZEILEN }, (_, i) => (
         <Zeile key={i} zeile={zeilen[i]} zeit={zeit} />
       ))}
+    </>
+  );
+}
+
+export function App() {
+  const { bahnhof, zeit, zeilen, sonntag, anschlussDaten } = useTafel();
+
+  return (
+    <main className="tafel">
+      <header className="kopf">
+        <h1>{bahnhof}</h1>
+        <Fallblatt text={zeit} laenge={5} />
+        <p>Abfahrt</p>
+        {sonntag && <p className="sonntag">SONNTAG</p>}
+      </header>
+      <Zeilen zeilen={zeilen} zeit={zeit} />
       <Anschluss daten={anschlussDaten} zeilen={zeilen} />
     </main>
   );

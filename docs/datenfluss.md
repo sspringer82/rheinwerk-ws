@@ -3,7 +3,7 @@
 ```
 data/abfahrten.json
   → server/daten.ts       einlesen und prüfen (einmal beim Start)
-  → server/app.ts         GET /api/abfahrten?zeit=…&anzahl=…[&tag=sonntag]
+  → server/app.ts         GET /api/abfahrten?zeit=…&anzahl=…[&tag=sonntag][&gleis=…]
   → shared/tafel.ts       erwartete Zeit berechnen, auswählen, sortieren
   → src/useTafel.ts       Abfrage pro simulierter Minute, Zeilen im State
   → src/App.tsx           Spalten belegen, Texte aufbereiten
@@ -22,7 +22,7 @@ Beim ersten Rendern und bei jeder neuen Uhrzeit schickt `useTafel` die Anfrage `
 
 ## 3. Der Server wählt die Abfahrten aus
 
-Die Route in `server/app.ts` prüft `zeit`, `anzahl` und das optionale `tag` per Zod. Bei `tag=sonntag` filtert sie die Abfahrtsliste vorab mit `faehrtSonntags()`: Regionalbahnen entfallen, S-Bahnen fahren erst ab 08:00 Uhr (maßgeblich ist `plan`). Dann übergibt sie `zeit` und `anzahl` mit der Abfahrtsliste an `naechsteAbfahrten()` aus `shared/tafel.ts`:
+Die Route in `server/app.ts` prüft `zeit`, `anzahl` und das optionale `tag` per Zod. Bei `tag=sonntag` filtert sie die Abfahrtsliste vorab mit `faehrtSonntags()`: Regionalbahnen entfallen, S-Bahnen fahren erst ab 08:00 Uhr (maßgeblich ist `plan`). Bei `gleis=…` bleiben nur Abfahrten, deren aktuelles Gleis (`gleisNeu`, sonst `gleis`) passt. Dann übergibt sie `zeit` und `anzahl` mit der Abfahrtsliste an `naechsteAbfahrten()` aus `shared/tafel.ts`:
 
 1. Jede Abfahrt bekommt das Feld `erwartet`, also `plan` plus `verspaetung` (aus 05:04 und 3 Minuten wird 05:07). Ohne Verspätung gilt `plan`.
 2. Es bleiben die Abfahrten, deren `erwartet` nicht vor der abgefragten Zeit liegt.
