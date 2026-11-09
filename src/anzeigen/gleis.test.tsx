@@ -19,6 +19,11 @@ describe('Gleisansicht', () => {
     expect(html).toContain('<p>Gleis 5</p>');
   });
 
+  it('zeigt die Gleisnummer groß als Fallblatt über dem Kopf', () => {
+    const html = htmlBei('?ansicht=gleis&gleis=12');
+    expect(html).toMatch(/<div class="gleisnummer"><span class="fallblatt" aria-label="12">.*<header class="kopf">/);
+  });
+
   it('zeigt sonst weiter die Abfahrtstafel', () => {
     const html = htmlBei('?gleis=5');
     expect(html).not.toContain('anzeige-gleis');

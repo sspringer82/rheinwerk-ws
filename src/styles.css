@@ -45,6 +45,15 @@ body {
     inset 0 1px 0 rgb(255 255 255 / 6%);
 }
 
+.gleisnummer {
+  --blatt-b: clamp(40px, 10vw, 110px);
+  --blatt-h: calc(var(--blatt-b) * 1.55);
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: var(--akzent);
+}
+
 .kopf {
   display: flex;
   justify-content: space-between;

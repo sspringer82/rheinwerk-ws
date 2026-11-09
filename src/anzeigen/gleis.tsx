@@ -8,6 +8,9 @@ function GleisTafel({ gleis }: { gleis: string }) {
 
   return (
     <main className="tafel" data-testid="anzeige-gleis">
+      <div className="gleisnummer">
+        <Fallblatt text={gleis} laenge={gleis.length} />
+      </div>
       <header className="kopf">
         <h1>{bahnhof}</h1>
         <Fallblatt text={zeit} laenge={5} />
