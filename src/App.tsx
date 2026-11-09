@@ -22,13 +22,21 @@ export function Zeile({ zeile, zeit }: { zeile?: TafelZeile; zeit: string }) {
   );
 }
 
-export function Zeilen({ zeilen, zeit }: { zeilen: TafelZeile[]; zeit: string }) {
+export function Zeilen({
+  zeilen,
+  zeit,
+  ortTitel = 'Ziel',
+}: {
+  zeilen: TafelZeile[];
+  zeit: string;
+  ortTitel?: string;
+}) {
   return (
     <>
       <div className="zeile spalten" role="row">
         <span>Zeit</span>
         <span>Zug</span>
-        <span>Ziel</span>
+        <span>{ortTitel}</span>
         <span>Gl</span>
         <span>Aktuell</span>
         <span>In</span>
