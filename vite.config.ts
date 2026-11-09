@@ -9,6 +9,6 @@ export default defineConfig({
     proxy: { '/api': 'http://localhost:3001' },
   },
   test: {
-    include: ['shared/**/*.test.ts', 'server/**/*.test.ts', 'src/**/*.test.{ts,tsx}'],
+    include: ['shared/**/*.test.ts', 'server/**/*.test.ts', 'mcp/**/*.test.ts', 'src/**/*.test.{ts,tsx}'],
   },
 });

@@ -17,6 +17,7 @@ export default tseslint.config(
   {
     files: [
       'server/**/*.ts',
+      'mcp/**/*.ts',
       'scripts/**/*.mjs',
       'shared/**/*.ts',
       'test/**/*.ts',
