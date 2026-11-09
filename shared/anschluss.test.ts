@@ -34,18 +34,57 @@ const abfahrt = (zug: string, plan: string, verspaetung: number, gleis: string, 
 
 describe('pruefeAnschluss', () => {
   it.each([
-    ['1: Grenze 2, beide verspätet', ankunft('FX 704', '09:29', 10, '3'), abfahrt('S 2', '09:27', 20, '11'), 6, 2, 'schaffst du'],
-    ['2: Grenze 1, gleicher Bahnsteig', ankunft('FX 711', '23:44', 7, '2'), abfahrt('FX 519', '23:51', 4, '1'), 3, 1, 'knapp'],
-    ['3: Grenze 0, gleiches Gleis', ankunft('RE 141', '16:23', 11, '6'), abfahrt('RE 41', '16:36', 0, '6'), 2, 0, 'knapp'],
+    [
+      '1: Grenze 2, beide verspätet',
+      ankunft('FX 704', '09:29', 10, '3'),
+      abfahrt('S 2', '09:27', 20, '11'),
+      6,
+      2,
+      'schaffst du',
+    ],
+    [
+      '2: Grenze 1, gleicher Bahnsteig',
+      ankunft('FX 711', '23:44', 7, '2'),
+      abfahrt('FX 519', '23:51', 4, '1'),
+      3,
+      1,
+      'knapp',
+    ],
+    [
+      '3: Grenze 0, gleiches Gleis',
+      ankunft('RE 141', '16:23', 11, '6'),
+      abfahrt('RE 41', '16:36', 0, '6'),
+      2,
+      0,
+      'knapp',
+    ],
     ['4: Grenze -1', ankunft('RE 136', '11:23', 15, '6'), abfahrt('RE 36', '11:36', 3, '6'), 2, -1, 'verpasst'],
-    ['5: gleisNeu zählt', ankunft('RE 144', '19:23', 4, '6'), abfahrt('RE 44', '19:36', 0, '6', '7'), 6, 3, 'schaffst du'],
-    ['6: über Mitternacht', ankunft('RE 112', '23:49', 1, '6'), abfahrt('RE 79', '23:58', 5, '5'), 3, 10, 'schaffst du'],
+    [
+      '5: gleisNeu zählt',
+      ankunft('RE 144', '19:23', 4, '6'),
+      abfahrt('RE 44', '19:36', 0, '6', '7'),
+      6,
+      3,
+      'schaffst du',
+    ],
+    [
+      '6: über Mitternacht',
+      ankunft('RE 112', '23:49', 1, '6'),
+      abfahrt('RE 79', '23:58', 5, '5'),
+      3,
+      10,
+      'schaffst du',
+    ],
   ])('Testfall %s', (_name, an, ab, umstieg, reserve, ergebnis) => {
     expect(pruefeAnschluss(an, ab, umstiegszeiten)).toEqual({ umstieg, reserve, ergebnis });
   });
 
   it('meldet verpasst, wenn der Anschluss vor der Ankunft abfährt', () => {
-    const ergebnis = pruefeAnschluss(ankunft('RE 1', '12:00', 0, '1'), abfahrt('RE 2', '11:50', 0, '1'), umstiegszeiten);
+    const ergebnis = pruefeAnschluss(
+      ankunft('RE 1', '12:00', 0, '1'),
+      abfahrt('RE 2', '11:50', 0, '1'),
+      umstiegszeiten,
+    );
     expect(ergebnis).toEqual({ umstieg: 2, reserve: -12, ergebnis: 'verpasst' });
   });
 });

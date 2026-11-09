@@ -7,9 +7,18 @@ import { spawnSync } from 'node:child_process';
 const MAX_LINES = 30;
 
 const run = (cmd) =>
-  spawnSync(cmd, { shell: true, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, FORCE_COLOR: '0' } });
+  spawnSync(cmd, {
+    shell: true,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    env: { ...process.env, FORCE_COLOR: '0' },
+  });
 
-const lines = (text) => text.split('\n').map((l) => l.trimEnd()).filter(Boolean);
+const lines = (text) =>
+  text
+    .split('\n')
+    .map((l) => l.trimEnd())
+    .filter(Boolean);
 
 const checks = {
   typecheck() {
@@ -26,7 +35,8 @@ const checks = {
     }
     const output = results.flatMap((file) =>
       file.messages.map(
-        (m) => `${file.filePath.replace(process.cwd(), '.')}:${m.line}:${m.column} ${m.message.split('\n')[0]} (${m.ruleId})`,
+        (m) =>
+          `${file.filePath.replace(process.cwd(), '.')}:${m.line}:${m.column} ${m.message.split('\n')[0]} (${m.ruleId})`,
       ),
     );
     return { ok: r.status === 0, output };
