@@ -7,6 +7,7 @@
   --schrift: #f3efe2;
   --gedaempft: #8d95a1;
   --akzent: #ffd34d;
+  --verspaetung-rot: #ff5c4d;
   --blatt-b: clamp(6px, 1.9vw, 26px);
   --blatt-h: calc(var(--blatt-b) * 1.55);
 }
@@ -45,8 +46,8 @@ body {
 .kopf {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 24px;
+  align-items: center;
+  gap: clamp(8px, 2vw, 24px);
   margin-bottom: 14px;
   color: var(--akzent);
   letter-spacing: 0.08em;
@@ -62,6 +63,16 @@ body {
 
 .kopf p {
   color: var(--gedaempft);
+}
+
+.kopf .sonntag {
+  color: var(--akzent);
+}
+
+.kopf .fallblatt {
+  flex: none;
+  color: var(--schrift);
+  letter-spacing: 0;
 }
 
 .zeile {
@@ -134,6 +145,26 @@ body {
   content: '';
 }
 
+.fallblatt.blinkt {
+  color: var(--akzent);
+  animation: blinken 1.2s step-end infinite;
+}
+
+.fallblatt.gelb {
+  color: var(--akzent);
+}
+
+.fallblatt.rot {
+  color: var(--verspaetung-rot);
+}
+
+@keyframes blinken {
+  60%,
+  100% {
+    color: var(--blatt);
+  }
+}
+
 @keyframes klappen {
   from {
     transform: rotateX(0);
@@ -144,6 +175,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .fallblatt.blinkt {
+    animation: none;
+  }
+
   .blatt-klappe {
     display: none;
   }

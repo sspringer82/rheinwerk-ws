@@ -33,3 +33,16 @@ export interface TafelZeile extends Abfahrt {
   /** Erwartete Abfahrt als HH:MM */
   erwartet: string;
 }
+
+export type AnschlussErgebnis = 'schaffst du' | 'knapp' | 'verpasst';
+
+export interface AnschlussBewertung {
+  ergebnis: AnschlussErgebnis;
+  /** Erwartete Abfahrt - erwartete Ankunft - Umstiegszeit, in Minuten */
+  reserve: number;
+  umstiegszeit: number;
+  ankunftErwartet: string;
+  abfahrtErwartet: string;
+  gleisAnkunft: string;
+  gleisAbfahrt: string;
+}
